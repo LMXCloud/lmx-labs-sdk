@@ -1,0 +1,46 @@
+{
+  "name": "@lmx.labs/mcp",
+  "version": "0.1.0",
+  "description": "MCP server with one tool, check_x402_endpoint: ask LMX Labs about an x402 endpoint before paying it.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "lmx-labs-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "keywords": ["mcp", "x402", "agents", "payments", "lmx-labs"],
+  "homepage": "https://lmxlabs.app/docs/sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LMXCloud/lmx-labs-sdk.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/LMXCloud/lmx-labs-sdk/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.LMXCloud/lmx-labs",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/mcp.test.ts src/release.test.ts"
+  },
+  "dependencies": {
+    "@lmx.labs/sdk": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

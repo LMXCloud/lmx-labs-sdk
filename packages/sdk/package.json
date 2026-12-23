@@ -1,0 +1,40 @@
+{
+  "name": "@lmx.labs/sdk",
+  "version": "0.1.0",
+  "description": "Check x402 endpoints against LMX Labs before your agent pays, with local spend caps. Fails open.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "keywords": ["x402", "agents", "payments", "lmx-labs", "pre-check", "spend-caps"],
+  "homepage": "https://lmxlabs.app/docs/sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LMXCloud/lmx-labs-sdk.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": "https://github.com/LMXCloud/lmx-labs-sdk/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/sdk.test.ts src/hook.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "@x402/core": "2.34.0",
+    "@x402/fetch": "2.34.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

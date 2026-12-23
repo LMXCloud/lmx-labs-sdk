@@ -1,0 +1,72 @@
+name: Release
+
+# Push a tag like v0.1.1 to publish both npm packages, then the MCP registry entry.
+# npm uses trusted publishing, so there is no token. That can't create a package: the first version of each is
+# published by hand, and the npm steps skip any version that is already there.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing and the MCP registry login
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.28
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Check the tag matches the packages
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./packages/sdk/package.json').version")"
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm tarballs
+
+      - name: Publish to npm (SDK first; the MCP server depends on it)
+        run: |
+          set -euo pipefail
+          npm install --global npm@11
+          version="${GITHUB_REF_NAME#v}"
+          for name in sdk mcp; do
+            if npm view "@lmx.labs/$name@$version" version >/dev/null 2>&1; then
+              echo "@lmx.labs/$name@$version is already on npm"
+            else
+              npm publish "./tarballs/lmx.labs-$name-$version.tgz" --access public
+            fi
+          done
+
+      - name: Wait until npm serves the MCP package
+        timeout-minutes: 10
+        run: until npm view "@lmx.labs/mcp@${GITHUB_REF_NAME#v}" version; do sleep 15; done
+
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Publish to the MCP registry
+        working-directory: packages/mcp
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --remote-name-all "$base/$archive" "$base/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

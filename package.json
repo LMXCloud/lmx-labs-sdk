@@ -1,0 +1,15 @@
+{
+  "name": "lmx-labs-sdk",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "build": "pnpm --filter @lmx.labs/sdk build && pnpm --filter @lmx.labs/mcp build",
+    "typecheck": "pnpm build && pnpm -r typecheck",
+    "test": "pnpm --filter @lmx.labs/sdk build && pnpm -r test",
+    "tarballs": "pnpm build && pnpm --filter @lmx.labs/sdk pack --pack-destination ./tarballs && pnpm --filter @lmx.labs/mcp pack --pack-destination ./tarballs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

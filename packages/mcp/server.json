@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.LMXCloud/lmx-labs",
+  "title": "LMX Labs",
+  "description": "Check an x402 endpoint before your agent pays: who gets paid, is it up, was it right.",
+  "websiteUrl": "https://lmxlabs.app",
+  "repository": { "url": "https://github.com/LMXCloud/lmx-labs-sdk", "source": "github", "subfolder": "packages/mcp" },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@lmx.labs/mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
