@@ -23,7 +23,7 @@ export interface ServerOptions {
 }
 
 /** Sent to MCP hosts. A test keeps it equal to package.json. */
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 const ADVICE: Record<LabsCheck["status"], string> = {
   pass: "A paid correctness check passed. Labs has evidence this endpoint returns correct answers.",

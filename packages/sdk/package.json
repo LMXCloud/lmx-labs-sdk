@@ -1,6 +1,6 @@
 {
   "name": "@lmx.labs/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check x402 endpoints against LMX Labs before your agent pays, with local spend caps. Fails open.",
   "license": "MIT",
   "type": "module",
@@ -18,10 +18,10 @@
   "homepage": "https://lmxlabs.app/docs/sdk",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LMXCloud/lmx-labs-sdk.git",
+    "url": "git+https://github.com/LMXLabs/lmx-labs-sdk.git",
     "directory": "packages/sdk"
   },
-  "bugs": "https://github.com/LMXCloud/lmx-labs-sdk/issues",
+  "bugs": "https://github.com/LMXLabs/lmx-labs-sdk/issues",
   "publishConfig": {
     "access": "public"
   },
