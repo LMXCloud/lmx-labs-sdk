@@ -1,6 +1,6 @@
 {
   "name": "@lmx.labs/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server with one tool, check_x402_endpoint: ask LMX Labs about an x402 endpoint before paying it.",
   "license": "MIT",
   "type": "module",
@@ -21,14 +21,14 @@
   "homepage": "https://lmxlabs.app/docs/sdk",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LMXCloud/lmx-labs-sdk.git",
+    "url": "git+https://github.com/LMXLabs/lmx-labs-sdk.git",
     "directory": "packages/mcp"
   },
-  "bugs": "https://github.com/LMXCloud/lmx-labs-sdk/issues",
+  "bugs": "https://github.com/LMXLabs/lmx-labs-sdk/issues",
   "publishConfig": {
     "access": "public"
   },
-  "mcpName": "io.github.LMXCloud/lmx-labs",
+  "mcpName": "io.github.LMXLabs/lmx-labs",
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",

@@ -12,7 +12,7 @@ test("server.json, package.json and the server agree, and fit the MCP registry's
   const sdk = await read("../../sdk/package.json");
   const server = await read("../server.json");
   assert.equal(server.name, pkg.mcpName);
-  assert.match(server.name, /^io\.github\.LMXCloud\//, "the namespace is case-sensitive");
+  assert.match(server.name, /^io\.github\.LMXLabs\//, "the namespace is case-sensitive");
   assert.ok(server.description.length <= 100, `description is ${server.description.length} characters`);
   assert.equal(server.packages[0].identifier, pkg.name);
   assert.equal(server.packages[0].version, pkg.version);
